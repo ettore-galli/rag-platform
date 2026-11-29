@@ -1,6 +1,8 @@
 from typing import cast
 from unittest.mock import MagicMock, Mock
 
+from pytest import mark
+
 from rag_platform.common.database.tools import get_figurative_session, render_query
 from rag_platform.db_models.text_embeddings import TextEmbedding, TextEmbeddingDTO
 from rag_platform.repo.text_embedding import TextEmbeddingRepo
@@ -149,3 +151,8 @@ def test_get_surrounding_sentences_query():
         "AND text_embeddings.sentence_number >= 62 "
         "AND text_embeddings.sentence_number <= 68"
     )
+
+
+@mark.parametrize(["raw", "expected_clean"], [("hello\x00world", "helloworld")])
+def test_clear_text_content(raw: str, expected_clean: str):
+    assert TextEmbeddingRepo.clear_text_content(raw) == expected_clean

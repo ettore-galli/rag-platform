@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from sqlalchemy import Row, literal
 from sqlalchemy.orm import Query
 from tests.unit.repo.base import BaseRepo
@@ -23,6 +25,7 @@ type TextEmbeddingSearchResult = list[TextEmbeddingDTO]
 class TextEmbeddingRepo(BaseRepo):
     DEFAULT_QUERY_LIMIT: int = 5
     VECTOR_DISTANCE_LABEL: str = "distance"
+    BAD_CHARACTER_REPLACEMENT_TABLE: ClassVar[list[tuple[str, str]]] = [("\x00", "")]
 
     def is_file_already_acquired_query(self, file_hash: str) -> Query[Row[int]]:
         return self.session.query(TextEmbedding.id).filter(
@@ -31,6 +34,23 @@ class TextEmbeddingRepo(BaseRepo):
 
     def is_file_already_acquired(self, file_hash: str) -> bool:
         return self.is_file_already_acquired_query(file_hash).first() is not None
+
+    @staticmethod
+    def clear_text_content(
+        text_content: str | None,
+    ) -> str | None:
+        if text_content is not None:
+            cleaned: str = text_content
+
+            for (
+                forbidden,
+                replacement,
+            ) in TextEmbeddingRepo.BAD_CHARACTER_REPLACEMENT_TABLE:
+                cleaned = cleaned.replace(forbidden, replacement)
+
+            return cleaned
+
+        return text_content
 
     def insert_embeddings(
         self,
@@ -44,7 +64,7 @@ class TextEmbeddingRepo(BaseRepo):
         ):
             new_embedding = TextEmbedding(
                 embedding=embedding,
-                content=content,
+                content=TextEmbeddingRepo.clear_text_content(content),
                 file_name=file_name,
                 file_hash=file_hash,
                 sentence_number=index + 1,
