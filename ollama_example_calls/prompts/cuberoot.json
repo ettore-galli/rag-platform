@@ -1,0 +1,67 @@
+{
+    "model": "__MODEL__",
+    "messages": [
+        {
+            "role": "system",
+            "content": "Sei un agente matematico, usa i tool per soddisfare le richieste"
+        },
+        {
+            "role": "user",
+            "content": "trova la radice cubica di 48"
+        }
+    ],
+    "tools": [
+        {
+            "type": "function",
+            "function": {
+                "name": "cube_root",
+                "description": "extract the cube root of a number",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "numero": {
+                            "type": "number",
+                            "description": "Il radicando, ovvero il numero di cui calcolare la radice"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "ln",
+                "description": "calculate the natural logarithm of a number",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "numero": {
+                            "type": "number",
+                            "description": "l'argomento del logaritmo"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "cinetic_energy",
+            "function": {
+                "name": "ln",
+                "description": "calculate the cinetic energy",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "massa": {
+                            "type": "number",
+                            "description": "la massa in kg massa"
+                        },
+                        "velocita": {
+                            "type": "number",
+                            "description": "velocita m/s"
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

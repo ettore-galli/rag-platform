@@ -1,0 +1,78 @@
+{
+    "model": "__MODEL__",
+    "messages": [
+        {
+            "role": "system",
+            "content": "Sei un agente matematico, usa i tool per soddisfare le richieste. Se non trovi un tool adeguato, restituisci la chiamata a no_tool senza parametri"
+        },
+        {
+            "role": "user",
+            "content": "Calcola il volume di pioggia medio che cadrà domani a Milano"
+        }
+    ],
+    "tools": [
+        {
+            "type": "function",
+            "function": {
+                "name": "cube_root",
+                "description": "extract the cube root of a number",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "numero": {
+                            "type": "number",
+                            "description": "Il radicando, ovvero il numero di cui calcolare la radice"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "ln",
+                "description": "calculate the natural logarithm of a number",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "numero": {
+                            "type": "number",
+                            "description": "l'argomento del logaritmo"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "cinetic_energy",
+                "description": "calculate the cinetic energy",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "massa": {
+                            "type": "number",
+                            "description": "la massa in kg massa"
+                        },
+                        "velocita": {
+                            "type": "number",
+                            "description": "velocita m/s"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "no_tool",
+                "description": "Empty tool to be used when no other tool is available",
+                "parameters": {
+                    "type": "object",
+                    "properties": {}
+                }
+            }
+        }
+    ]
+}
